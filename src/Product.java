@@ -1,16 +1,21 @@
 public class Product {
+    // fields
     String code;
     String name;
     double price;
     int stock;
     String category;
+
+    // shared counter and product id
     static int totalProducts = 0;
     int id;
 
+    // constants
     static final double VAT = 0.07;
     static final int LOW_STOCK = 5;
     static final int MAX_STOCK = 500;
 
+    // full constructor
     Product(String code, String name, double price, int stock, String category) {
         this.code = code;
         this.name = name;
@@ -21,10 +26,12 @@ public class Product {
         this.id = totalProducts;
     }
 
+    // short constructor
     Product(String code, String name, double price) {
         this(code, name, price, 0, "General");
     }
 
+    // instance methods
     void printInfo() {
         System.out.println(code + " " + name + " - " + price + " THB (stock: " + stock + ")");
     }
@@ -47,11 +54,13 @@ public class Product {
         if (stock > MAX_STOCK) stock = MAX_STOCK;
     }
 
+    // static methods
     static int getTotalProducts() {
         return totalProducts;
     }
 
     static Product cheaper(Product a, Product b) {
-        return (b.price < a.price) ? b : a;
+        if (b.price < a.price) return b;
+        return a;
     }
 }
